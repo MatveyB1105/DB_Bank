@@ -1,0 +1,40 @@
+
+SELECT * FROM Account WHERE Balance > 1000.00;
+
+SELECT E.FullName AS EmployeeName, B.BranchName
+FROM Employee E
+JOIN Branch B ON E.BranchID = B.BranchID;
+
+SELECT CustomerType, COUNT(*) AS CustomerCount
+FROM Customer
+GROUP BY CustomerType;
+
+SELECT SUM(Balance) AS TotalBalance
+FROM Account
+WHERE CustomerID = 1;
+
+SELECT C.FullName, SUM(D.DepositAmount) AS TotalDeposits
+FROM Deposit D
+JOIN Customer C ON D.CustomerID = C.CustomerID
+WHERE C.CustomerID = 1 -- Replace 1 with the actual CustomerID
+GROUP BY C.FullName;
+
+SELECT L.LoanID, L.LoanAmount, LP.PaymentAmount, LP.PaymentDate
+FROM Loan L
+JOIN UserLoan UL ON L.LoanID = UL.LoanID
+JOIN LoanPayment LP ON UL.PaymentID = LP.PaymentID
+WHERE UL.CustomerID = 1;
+
+SELECT AVG(InterestRate) AS AverageInterestRate
+FROM Loan;
+
+SELECT C.FullName
+FROM Customer C
+LEFT JOIN Visit V ON C.CustomerID = V.CustomerID
+WHERE V.CustomerID IS NULL;
+
+SELECT C.CustomerType, COUNT(L.LoanID) AS TotalLoans, SUM(L.LoanAmount) AS TotalLoanAmount, AVG(L.LoanAmount) AS AverageLoanAmount
+FROM Loan L
+JOIN UserLoan UL ON L.LoanID = UL.LoanID
+JOIN Customer C ON UL.CustomerID = C.CustomerID
+GROUP BY C.CustomerType;
